@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manowords Poetry</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #faf8f2;
+    color: #302b27;
+    font-family: Georgia, serif;
+}
+
+header {
+    background: #302b27;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin: 0;
+}
+
+header p {
+    color: #e5d5bd;
+    font-style: italic;
+}
+
+nav {
+    background: #e9dfd0;
+    padding: 13px;
+    text-align: center;
+}
+
+nav a {
+    color: #302b27;
+    text-decoration: none;
+    margin: 8px;
+    font-weight: bold;
+}
+
+section {
+    padding: 25px 18px;
+    max-width: 850px;
+    margin: auto;
+}
+
+h2 {
+    color: #73543c;
+    text-align: center;
+}
+
+.hero {
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.hero h2 {
+    font-size: 28px;
+}
+
+button {
+    background: #73543c;
+    color: white;
+    border: none;
+    padding: 11px 17px;
+    margin: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: Georgia, serif;
+}
+
+button:hover {
+    background: #493626;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #c9bba8;
+    border-radius: 5px;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    background: white;
+}
+
+textarea {
+    min-height: 180px;
+    resize: vertical;
+}
+
+.poem-card {
+    background: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-left: 4px solid #a17b56;
+    border-radius: 5px;
+    box-shadow: 0 2px 7px #00000010;
+}
+
+.poem-card h3 {
+    margin-top: 0;
+    color: #73543c;
+}
+
+.poem-card small {
+    color: #777;
+}
+
+.poem-text {
+    white-space: pre-line;
+    line-height: 1.8;
+}
+
+#reader {
+    display: none;
+    background: white;
+    padding: 22px;
+    margin: 20px auto;
+    max-width: 750px;
+    border: 1px solid #ddd;
+}
+
+footer {
+    background: #302b27;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 30px;
+}
+
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Manowords Poetry</h1>
+    <p>Where Words Find Their Soul.</p>
+    <p>By Bashudev Upadhyay</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#poetry">Poetry</a>
+    <a href="#add">Add Poetry</a>
+    <a href="#about">About</a>
+</nav>
+
+<section class="hero" id="home">
+    <h2>Welcome to My World of Words</h2>
+    <p>Every poem has a feeling, every word has a story.</p>
+    <a href="#poetry">
+        <button>Explore Poetry</button>
+    </a>
+</section>
+
+<section id="poetry">
+    <h2>Poetry Collection</h2>
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Search poetry by title..."
+        oninput="showPoems()"
+    >
+
+    <select id="language" onchange="showPoems()">
+        <option value="All">All Languages</option>
+        <option value="Nepali">Nepali</option>
+        <option value="Hindi">Hindi</option>
+        <option value="English">English</option>
+    </select>
+
+    <div id="poemList"></div>
+
+    <div id="reader">
+        <h2 id="readTitle"></h2>
+        <p id="readDate"></p>
+        <div class="poem-text" id="readText"></div>
+        <button onclick="closePoem()">Close Poem</button>
+        <button onclick="shareCurrentPoem()">Share Poem</button>
+    </div>
+</section>
+
+<section id="add">
+    <h2>Add My Poetry</h2>
+    <p>Write your own poem and add it to your collection.</p>
+
+    <label>Poem Title</label>
+    <input
+        type="text"
+        id="newTitle"
+        placeholder="Enter poem title"
+    >
+
+    <label>Choose Language</label>
+    <select id="newLanguage">
+        <option value="Nepali">Nepali</option>
+        <option value="Hindi">Hindi</option>
+        <option value="English">English</option>
+    </select>
+
+    <label>Poem Date</label>
+    <input
+        type="date"
+        id="newDate"
+    >
+
+    <label>Write Your Complete Poem</label>
+    <textarea
+        id="newText"
+        placeholder="Write your poem here..."
+    ></textarea>
+
+    <button onclick="addPoem()">Save My Poetry</button>
+
+    <p id="message"></p>
+</section>
+
+<section id="about">
+    <h2>About the Poet</h2>
+
+    <p>
+        Bashudev Upadhyay is a poetry writer who expresses
+        emotions, life experiences, struggles and dreams
+        through words.
+    </p>
+
+    <p>
+        Manowords Poetry is a personal collection of poems
+        in Nepali, Hindi, English and Others.
+    </p>
+</section>
+
+<footer>
+    <p>Manowords Poetry</p>
+    <p>Where Words Find Their Soul.</p>
+    <p>© 2026 Bashudev Upadhyay</p>
+</footer>
+
+<script>
+
+// STEP 1: DEMO POEMS
+
+const demoPoems = [
+
+{
+    title: "मुसाफिर",
+    language: "Nepali",
+    date: "21 December 2026",
+    text: `जीवन एउटा लामो यात्रा रहेछ,
+जहाँ हरेक पाइला नयाँ कथा रहेछ।
+
+कहिले घाम त कहिले छाया भेटिन्छ,
+कहिले आफ्नै मान्छे पराया भेटिन्छ।
+
+हजारौँ सपना बोकेर हिँडेको छु,
+समयसँगै आफूलाई खोज्दै हिँडेको छु।
+
+हारले मलाई रोक्न सकेन,
+दुःखले मेरो आशा खोस्न सकेन।
+
+मुसाफिर हुँ, यात्रा जारी छ,
+मनभित्र अझै एउटा उज्यालो बाँकी छ।`
+},
+
+{
+    title: "एक नई सुबह",
+    language: "Hindi",
+    date: "21 December 2026",
+    text: `रात कितनी भी गहरी क्यों न हो,
+सुबह का आना कभी बंद नहीं होता।
+
+रास्ते में मुश्किलें जरूर मिलेंगी,
+लेकिन हर सफर आसान नहीं होता।
+
+कभी गिरकर भी चलना पड़ता है,
+कभी खामोशी में भी बोलना पड़ता है।
+
+सपने केवल देखने से पूरे नहीं होते,
+उन्हें पाने के लिए मेहनत करनी पड़ती है।
+
+आज का संघर्ष कल की पहचान बनेगा,
+एक दिन मेरा भी आसमान होगा।`
+},
+
+{
+    title: "The Unwritten Journey",
+    language: "English",
+    date: "21 December 2026",
+    text: `I walk along an unknown road,
+Carrying dreams that I have never told.
+
+Some days are bright, some days are grey,
+Yet I keep moving along the way.
+
+The world may never know my fight,
+But I still believe in tomorrow's light.
+
+Every failure teaches me to grow,
+Every experience helps my spirit glow.
+
+My story is not finished yet,
+There are many dreams I have not met.
+
+I am a traveller, searching for my way,
+And I will keep walking, day by day.`
+}
+
+];
+
+// STEP 2: LOAD SAVED POEMS
+
+let savedPoems = [];
+
+try {
+    savedPoems = JSON.parse(
+        localStorage.getItem("manowordsPoems")
+    ) || [];
+} catch (error) {
+    savedPoems = [];
+}
+
+let poems = [...demoPoems, ...savedPoems];
+
+let currentPoem = null;
+
+// STEP 3: DISPLAY POEMS
+
+function showPoems() {
+
+    const list = document.getElementById("poemList");
+    const search = document.getElementById("search").value.toLowerCase();
+    const language = document.getElementById("language").value;
+
+    list.innerHTML = "";
+
+    const filtered = poems.filter(poem => {
+
+        const matchesSearch =
+            poem.title.toLowerCase().includes(search);
+
+        const matchesLanguage =
+            language === "All" || poem.language === language;
+
+        return matchesSearch && matchesLanguage;
+
+    });
+
+    if (filtered.length === 0) {
+        list.innerHTML = "<p>No poetry found.</p>";
+        return;
+    }
+
+    filtered.forEach((poem, index) => {
+
+        const card = document.createElement("div");
+        card.className = "poem-card";
+
+        const title = document.createElement("h3");
+        title.textContent = poem.title;
+
+        const details = document.createElement("small");
+        details.textContent = poem.language + " | " + poem.date;
+
+        const button = document.createElement("button");
+        button.textContent = "Read Full Poem";
+
+        button.onclick = function() {
+            openPoem(poem);
+        };
+
+        card.appendChild(title);
+        card.appendChild(details);
+        card.appendChild(document.createElement("br"));
+        card.appendChild(button);
+
+        list.appendChild(card);
+
+    });
+
+}
+
+// STEP 4: OPEN FULL POEM
+
+function openPoem(poem) {
+
+    currentPoem = poem;
+
+    document.getElementById("reader").style.display = "block";
+
+    document.getElementById("readTitle").textContent = poem.title;
+
+    document.getElementById("readDate").textContent =
+        poem.language + " | " + poem.date;
+
+    document.getElementById("readText").textContent = poem.text;
+
+    document.getElementById("reader").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+// STEP 5: CLOSE POEM
+
+function closePoem() {
+    document.getElementById("reader").style.display = "none";
+}
+
+// STEP 6: SHARE POEM
+
+function shareCurrentPoem() {
+
+    if (!currentPoem) return;
+
+    const content =
+        currentPoem.title + "\n\n" +
+        currentPoem.text +
+        "\n\nBy Bashudev Upadhyay";
+
+    if (navigator.share) {
+
+        navigator.share({
+            title: currentPoem.title,
+            text: content
+        });
+
+    } else if (navigator.clipboard) {
+
+        navigator.clipboard.writeText(content)
+            .then(() => alert("Poem copied!"));
+
+    } else {
+
+        alert("Sharing is not available in this browser.");
+
+    }
+
+}
+
+// STEP 7: ADD A NEW POEM
+
+function addPoem() {
+
+    const title = document.getElementById("newTitle").value.trim();
+
+    const language = document.getElementById("newLanguage").value;
+
+    const dateValue = document.getElementById("newDate").value;
+
+    const text = document.getElementById("newText").value.trim();
+
+    const message = document.getElementById("message");
+
+    if (!title || !text) {
+        message.textContent = "Please enter a title and poem.";
+        return;
+    }
+
+    const date = dateValue || new Date().toLocaleDateString();
+
+    const newPoem = {
+        title: title,
+        language: language,
+        date: date,
+        text: text
+    };
+
+    poems.push(newPoem);
+    savedPoems.push(newPoem);
+
+    try {
+        localStorage.setItem(
+            "manowordsPoems",
+            JSON.stringify(savedPoems)
+        );
+    } catch (error) {
+        poems.pop();
+        savedPoems.pop();
+        message.textContent =
+            "Could not save. Your browser storage may be full.";
+        return;
+    }
+
+    document.getElementById("newTitle").value = "";
+    document.getElementById("newDate").value = "";
+    document.getElementById("newText").value = "";
+
+    message.textContent = "Your poetry has been added successfully!";
+
+    showPoems();
+
+}
+
+// STEP 8: SHOW POEMS WHEN WEBSITE OPENS
+
+showPoems();
+
+</script>
+
+</body>
+</html>
