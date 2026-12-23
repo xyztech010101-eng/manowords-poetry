@@ -1,570 +1,539 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Manowords Poetry</title>
+<title>Manowords Poetry | Bashudev Upadhyay</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  background:#101211;
+  color:#eee9df;
+  font-family:Georgia,serif;
+  line-height:1.7;
 }
 
-body {
-  margin: 0;
-  background: #faf7f0;
-  color: #302b27;
-  font-family: Georgia, serif;
-  line-height: 1.7;
+header{
+  padding:25px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #343a35;
 }
 
-header {
-  text-align: center;
-  padding: 45px 15px;
-  background: #47372d;
-  color: #fff8ec;
+.logo{
+  font-size:25px;
+  font-weight:bold;
+  color:#d9b875;
+  letter-spacing:1px;
 }
 
-header h1 {
-  font-size: 38px;
-  margin: 0;
+nav a{
+  color:#eee9df;
+  text-decoration:none;
+  margin-left:18px;
+  font-size:14px;
 }
 
-header p {
-  margin: 5px 0;
-  color: #e5d4bd;
+.hero{
+  padding:95px 8% 85px;
+  background:linear-gradient(120deg,#202923,#111512);
+  text-align:center;
 }
 
-nav {
-  background: #e9dfd0;
-  padding: 12px;
-  text-align: center;
-  position: sticky;
-  top: 0;
+.hero small{
+  color:#d9b875;
+  letter-spacing:4px;
+  text-transform:uppercase;
 }
 
-nav a {
-  color: #47372d;
-  text-decoration: none;
-  margin: 0 12px;
-  font-weight: bold;
+.hero h1{
+  font-size:clamp(42px,8vw,76px);
+  line-height:1.15;
+  margin:20px 0;
 }
 
-main {
-  max-width: 850px;
-  margin: auto;
-  padding: 25px 15px;
+.hero h1 span{color:#d9b875}
+
+.hero p{
+  color:#c4c5bd;
+  max-width:600px;
+  margin:auto;
+  font-size:17px;
 }
 
-h2 {
-  color: #684a36;
-  text-align: center;
+.section{
+  padding:65px 7%;
+  max-width:1200px;
+  margin:auto;
 }
 
-.intro {
-  text-align: center;
-  padding: 20px;
+.section-title{
+  font-size:34px;
+  margin-bottom:8px;
 }
 
-.search {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #bba58c;
-  border-radius: 8px;
-  margin: 15px 0;
-  font-size: 16px;
+.sub{
+  color:#a9aaa2;
+  margin-bottom:28px;
 }
 
-.categories {
-  text-align: center;
-  margin: 15px 0;
+.search{
+  width:100%;
+  padding:15px;
+  background:#1b211d;
+  border:1px solid #454c43;
+  color:white;
+  border-radius:8px;
+  margin-bottom:20px;
+  font-size:16px;
 }
 
-.categories button {
-  background: #684a36;
-  color: white;
-  border: none;
-  padding: 9px 16px;
-  margin: 5px;
-  border-radius: 20px;
-  cursor: pointer;
+.filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:30px;
 }
 
-.poem {
-  background: white;
-  padding: 20px;
-  margin: 18px 0;
-  border-radius: 10px;
-  border-left: 4px solid #947357;
-  box-shadow: 0 3px 10px #00000010;
+.filters button{
+  padding:9px 18px;
+  border:1px solid #555d50;
+  background:transparent;
+  color:#eee9df;
+  border-radius:25px;
+  cursor:pointer;
 }
 
-.poem h3 {
-  color: #684a36;
-  margin-top: 0;
+.filters button.active,
+.filters button:hover{
+  background:#d9b875;
+  color:#171a16;
+  border-color:#d9b875;
 }
 
-.poem-content {
-  white-space: pre-line;
-  display: none;
+.poem-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
 }
 
-.poem.open .poem-content {
-  display: block;
+.poem-card{
+  background:#1b211d;
+  border:1px solid #343d35;
+  border-radius:12px;
+  padding:24px;
+  transition:.25s;
 }
 
-.read {
-  color: #8a6242;
-  cursor: pointer;
-  font-weight: bold;
+.poem-card:hover{
+  transform:translateY(-5px);
+  border-color:#d9b875;
 }
 
-#about {
-  text-align: center;
-  padding: 35px 15px;
-  background: #eee5d8;
-  border-radius: 10px;
-  margin-top: 40px;
+.poem-card .language{
+  color:#d9b875;
+  font-size:12px;
+  letter-spacing:2px;
+  text-transform:uppercase;
 }
 
-footer {
-  text-align: center;
-  background: #47372d;
-  color: white;
-  padding: 20px;
-  margin-top: 35px;
+.poem-card h3{
+  font-size:23px;
+  margin:12px 0;
 }
 
-@media(max-width:500px) {
-  header h1 {
-    font-size: 30px;
-  }
+.poem-card p{
+  color:#c5c6bd;
+  white-space:pre-line;
+  display:none;
+  margin:15px 0;
+}
 
-  nav a {
-    margin: 0 6px;
-    font-size: 14px;
-  }
+.poem-card.open p{display:block}
+
+.read-btn{
+  margin-top:12px;
+  background:transparent;
+  color:#d9b875;
+  border:0;
+  cursor:pointer;
+  font-size:15px;
+}
+
+.about{
+  background:#202923;
+  padding:65px 8%;
+  text-align:center;
+}
+
+.about h2{
+  font-size:36px;
+  color:#d9b875;
+  margin-bottom:15px;
+}
+
+.about p{
+  max-width:700px;
+  margin:auto;
+  color:#d0d0c8;
+  font-size:17px;
+}
+
+.signature{
+  margin-top:25px;
+  color:#d9b875;
+  font-size:22px;
+}
+
+footer{
+  text-align:center;
+  padding:30px 15px;
+  color:#999f96;
+  font-size:13px;
+}
+
+@media(max-width:600px){
+  header{padding:18px 5%;flex-direction:column;gap:12px}
+  nav a{margin:0 7px}
+  .hero{padding:65px 6%}
+  .section{padding:45px 6%}
 }
 </style>
 </head>
 
 <body>
 
-<header id="home">
-  <h1>Manowords Poetry</h1>
-  <p>Where words become feelings.</p>
-  <p>A collection of thoughts, emotions and life.</p>
+<header>
+  <div class="logo">Manowords Poetry.</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#poems">Poems</a>
+    <a href="#poet">The Poet</a>
+  </nav>
 </header>
 
-<nav>
-  <a href="#home">Home</a>
-  <a href="#poetry">My Poetry</a>
-  <a href="#about">About</a>
-</nav>
-
-<main>
-
-<section class="intro">
-  <h2>Welcome to My Poetry World</h2>
+<section class="hero" id="home">
+  <small>Words • Feelings • Stories</small>
+  <h1>Where Words<br>Meet <span>Emotions.</span></h1>
   <p>
-    Every word has a story.
-    Every poem has an emotion.
-    Welcome to my little world of words.
+    Some feelings are difficult to speak.
+    Some stories are difficult to forget.
+    Here, words find a place to live.
   </p>
 </section>
 
-<section id="poetry">
-  <h2>My Poetry Collection</h2>
+<section class="section" id="poems">
+  <h2 class="section-title">The Poetry Collection</h2>
+  <p class="sub">A collection of thoughts, memories and untold feelings.</p>
 
-  <input
-    class="search"
-    type="text"
-    id="search"
-    placeholder="Search poetry..."
-    oninput="showPoems()"
-  >
+  <input class="search" id="search"
+    placeholder="Search poems by title or words..."
+    oninput="showPoems()">
 
-  <div class="categories">
-    <button onclick="filterPoems('All')">All</button>
-    <button onclick="filterPoems('Nepali')">Nepali</button>
-    <button onclick="filterPoems('Hindi')">Hindi</button>
-    <button onclick="filterPoems('English')">English</button>
+  <div class="filters">
+    <button class="active" onclick="filterPoems('All',this)">All</button>
+    <button onclick="filterPoems('English',this)">English</button>
+    <button onclick="filterPoems('Nepali',this)">Nepali</button>
+    <button onclick="filterPoems('Hindi',this)">Hindi</button>
+    <button onclick="filterPoems('Assamese',this)">Assamese</button>
   </div>
 
-  <div id="poemList"></div>
+  <div class="poem-grid" id="poemList"></div>
 </section>
 
-<section id="about">
+<section class="about" id="poet">
   <h2>About the Poet</h2>
   <p>
-    Welcome to Manowords Poetry.
-    This is a personal collection of poems
-    written with emotions, experiences and imagination.
+    Bashudev Upadhyay is a writer who finds inspiration
+    in ordinary moments, human emotions, memories,
+    struggles and the beauty of everyday life.
+    Through poetry, he tries to give words to feelings
+    that often remain unspoken.
   </p>
-  <p>Thank you for reading my words.</p>
+  <div class="signature">— Bashudev Upadhyay</div>
 </section>
 
-</main>
-
 <footer>
-  <p>© 2026 Manowords Poetry</p>
-  <p>Words are temporary, emotions are eternal.</p>
+  © 2026 Manowords Poetry. All rights reserved.
+  <br>Every word carries a feeling.
 </footer>
 
 <script>
 
-// ADD YOUR POEMS HERE
-// Copy the example format to add more poems.
-
 const poems = [
 
-  // ENGLISH POEMS
+/* ENGLISH — 10 */
 
-  {
-    title: "The Journey of Life",
-    language: "English",
-    content: `Life is not always a beautiful road,
-Sometimes we walk with a heavy load.
-Some days bring sunshine, some bring rain,
-But every experience teaches us again.
+{title:"The Unsaid Words",language:"English",content:`Some words stay behind the smile,
+Some feelings walk an extra mile.
+We speak of everything each day,
+Yet hide the things we wish to say.`},
 
-We lose a little, we learn a lot,
-We become stronger with every thought.
-The journey continues, day and night,
-With every darkness comes a new light.`
-  },
+{title:"A Small Hope",language:"English",content:`The morning comes without a sound,
+And places little dreams around.
+Though yesterday was full of rain,
+Tomorrow may bring joy again.`},
 
-  {
-    title: "Silent Dreams",
-    language: "English",
-    content: `I have dreams I never share,
-Hidden thoughts beyond compare.
-Some are buried deep inside,
-Some are waiting for the right time.
+{title:"My Journey",language:"English",content:`I do not know where roads will end,
+Or which new faces life will send.
+I only know I must move on,
+And find my light before the dawn.`},
 
-The world may never understand,
-The hopes I hold within my hand.
-But I will keep my dreams alive,
-And let my hope continue to rise.`
-  },
+{title:"The Village Road",language:"English",content:`A quiet road, a familiar tree,
+A thousand memories follow me.
+The world may take me far away,
+But home lives in my heart each day.`},
 
-  {
-    title: "The Value of Time",
-    language: "English",
-    content: `Time never waits for anyone,
-It keeps moving like the sun.
-Yesterday becomes a memory,
-Tomorrow holds a mystery.
+{title:"Time Teaches",language:"English",content:`Time never speaks, yet makes us wise,
+It changes how we see the skies.
+Some lessons come through joy and pain,
+And leave us stronger once again.`},
 
-Use today before it's gone,
-Keep your courage moving on.
-Every moment has a price,
-And every morning brings new light.`
-  },
+{title:"A Friend Called Silence",language:"English",content:`When every voice has gone to sleep,
+Silence has promises to keep.
+It lets the tired heart explain,
+The things it cannot say again.`},
 
-  {
-    title: "A True Friend",
-    language: "English",
-    content: `A true friend needs no special day,
-They stand beside you along the way.
-They understand without a word,
-Even when your voice isn't heard.
+{title:"Ordinary Days",language:"English",content:`No golden crown, no grand parade,
+Just little memories quietly made.
+A cup of tea, a passing breeze,
+Sometimes life is found in these.`},
 
-Not every smile means someone cares,
-Not every promise is always fair.
-But one honest heart is worth so much,
-A true friendship means a lot.`
-  },
+{title:"The Dreamer",language:"English",content:`They may not understand my way,
+Or why I dream beyond today.
+But every step, however small,
+Can take me closer to it all.`},
 
-  {
-    title: "The Unwritten Story",
-    language: "English",
-    content: `My life is an unwritten page,
-A different story at every age.
-Some chapters bring joy and some bring pain,
-Some teach lessons again and again.
+{title:"A Letter to Tomorrow",language:"English",content:`Dear tomorrow, wait for me,
+I am still learning how to be.
+I carry hope, I carry fear,
+But I will meet you without tears.`},
 
-I don't know where the road will end,
-Or who will stay, or who will bend.
-But I will write my story with pride,
-With truth and courage by my side.`
-  },
+{title:"Words That Remain",language:"English",content:`The voice may fade, the pages turn,
+But certain words will always burn.
+Like little lamps inside the night,
+They keep our memories alive.`},
 
-  // NEPALI POEMS
+/* NEPALI — 10 */
 
-  {
-    title: "जीवनको यात्रा",
-    language: "Nepali",
-    content: `जीवन एउटा यात्रा रहेछ,
-कहिले हाँसो, कहिले आँसु रहेछ।
-कहिले आफ्नै मान्छे टाढा हुँदा,
-मनभित्र पीडा लुकेको रहेछ।
+{title:"मेरो यात्रा",language:"Nepali",content:`बाटो लामो छ, पाइला सानो,
+मनभित्र सपना छ पुरानो।
+कहिले घाम, कहिले छाया,
+यात्राले नै सिकाउँछ माया।`},
 
-समयले धेरै कुरा सिकाउँदो रहेछ,
-आफ्नो र पराइ चिनाउँदो रहेछ।
-हारभित्र पनि जित लुकेको हुन्छ,
-आशाले नै जीवन सजाउँदो रहेछ।`
-  },
+{title:"आमाको सम्झना",language:"Nepali",content:`थाकेर घर फर्किँदा साँझमा,
+आमाको आवाज सुनिन्छ सम्झनामा।
+संसारले जति टाढा पुर्‍याए पनि,
+घरको माया हराउँदैन जिन्दगीमा।`},
 
-  {
-    title: "मौनता",
-    language: "Nepali",
-    content: `मौन छु भन्दैमा कमजोर होइन,
-हरेक कुरा भन्नु आवश्यक होइन।
-मनभित्र हजारौँ शब्द छन्,
-तर सबैलाई सुनाउनु उचित होइन।
+{title:"समय",language:"Nepali",content:`समयले कसैलाई पर्खिँदैन,
+बितेका पल फेरि फर्किँदैन।
+आजलाई राम्रोसँग बाँच्न सिक,
+भोलिको बाटो आफैँ खुल्दै जान्छ।`},
 
-कहिलेकाहीँ चुप लाग्नु राम्रो,
-आफ्नै मनसँग गर्नु संवाद राम्रो।
-शब्दले सबै कुरा बुझाउँदैन,
-मौनताले पनि धेरै कुरा बताउँछ।`
-  },
+{title:"मेरो गाउँ",language:"Nepali",content:`डाँडापाखा अनि चिसो हावा,
+गाउँको बाटो, आफ्नै माया।
+सहरले धेरै कुरा दिए पनि,
+गाउँको सम्झना मनमै रहन्छ सधैँ।`},
 
-  {
-    title: "समय",
-    language: "Nepali",
-    content: `समय कहिल्यै रोकिँदैन,
-कसैको प्रतीक्षामा बस्दैन।
-आजको खुसी भोलि सम्झना बन्छ,
-आजको पीडा पनि एकदिन हराउँछ।
+{title:"अधुरा सपना",language:"Nepali",content:`केही सपना अझै अधुरा छन्,
+केही चाहना मनमै लुकेका छन्।
+हार मानेको छैन मैले अझै,
+समयसँगै पूरा गर्ने आशा छ सधैँ।`},
 
-त्यसैले घमण्ड नगर मान्छे,
-कसैलाई सानो नठान मान्छे।
-समयको खेल अचम्मको हुन्छ,
-जीवनमा परिवर्तन भइरहन्छ।`
-  },
+{title:"मुसाफिर",language:"Nepali",content:`मुसाफिर हुँ, बाटो खोज्दैछु,
+आफ्नै परिचय आफैँ रोज्दैछु।
+गन्तव्य कहाँ छ थाहा छैन,
+तर हरेक पाइला व्यर्थ छैन।`},
 
-  {
-    title: "मेरो सपना",
-    language: "Nepali",
-    content: `सानो घर, ठूलो सपना,
-मनभित्र हजारौँ चाहना।
-कहिले सफलताको कल्पना गर्छु,
-कहिले आफ्नै बाटो खोज्दै हिँड्छु।
+{title:"मौनता",language:"Nepali",content:`कहिलेकाहीँ मौनता बोल्छ,
+मनको कुरा आँखामा खोल्छ।
+शब्दले भन्न नसकेको कुरा,
+शान्त मनले आफैँ बुझाउँछ पूरा।`},
 
-बाटो सजिलो नहोला सधैँ,
-तर आशा मर्न दिन्नँ कहिल्यै।
-एकदिन मेरो पनि पालो आउला,
-मेहनतले सुन्दर संसार बनाउला।`
-  },
+{title:"जीवनको पाठ",language:"Nepali",content:`जीवनले हरेक दिन सिकाउँछ,
+कहिले हँसाउँछ, कहिले रुवाउँछ।
+तर हरेक अनुभवसँगै,
+मान्छे अलि परिपक्व बन्दै जान्छ।`},
 
-  {
-    title: "मुसाफिर",
-    language: "Nepali",
-    content: `मुसाफिर हुँ यो संसारको,
-खोजीमा छु आफ्नै पहिचानको।
-कति बाटो पार गरेँ मैले,
-कति सपना सजाएँ मनले।
+{title:"आफ्नोपन",language:"Nepali",content:`ठूलो घरले मात्रै के हुन्छ र,
+मनमा माया हुनुपर्छ भर।
+थोरै शब्द, सानो साथ,
+यही हो सम्बन्धको मिठो बात।`},
 
-कोही भेटिए, कोही छुटिए,
-कतिपय सम्बन्ध बाटोमै टुटिए।
-तर यात्रा अझै बाँकी छ मेरो,
-खोज्दै छु गन्तव्य आफ्नै फेरि।`
-  },
+{title:"नयाँ बिहान",language:"Nepali",content:`रात बितेपछि घाम आउँछ,
+नयाँ आशा मनमा छाउँछ।
+हिजोका गल्ती बिर्सेर आज,
+फेरि सुरु गरौँ नयाँ आवाज।`},
 
-  // HINDI POEMS
+/* HINDI — 10 */
 
-  {
-    title: "जिंदगी का सफर",
-    language: "Hindi",
-    content: `जिंदगी एक सफर है,
-कभी धूप तो कभी छाँव है।
-कभी रास्ते आसान मिलते हैं,
-कभी अपने भी अनजान मिलते हैं।
+{title:"एक छोटी सी उम्मीद",language:"Hindi",content:`रात चाहे कितनी भी गहरी हो,
+सुबह की उम्मीद बाकी रहती है।
+थोड़ा धैर्य रख ऐ दिल,
+हर कहानी में नई शुरुआत रहती है।`},
 
-फिर भी चलना जरूरी है,
-हर सुबह एक नई उम्मीद है।
-हार से घबराना कैसा,
-हर अनुभव में एक सीख है।`
-  },
+{title:"मेरा सफर",language:"Hindi",content:`मंजिल का पता अभी नहीं,
+पर चलना मैंने छोड़ा नहीं।
+रास्ते चाहे मुश्किल हों,
+सपनों से रिश्ता तोड़ा नहीं।`},
 
-  {
-    title: "खामोशी",
-    language: "Hindi",
-    content: `खामोशी भी कुछ कहती है,
-दिल की बातें अपने में रखती है।
-हर दर्द को शब्द नहीं मिलते,
-हर चेहरे पर सच नहीं दिखते।
+{title:"माँ का घर",language:"Hindi",content:`घर की दहलीज याद आती है,
+माँ की आवाज़ बुलाती है।
+दुनिया में चाहे कहीं भी रहूँ,
+वही याद मुझे घर ले जाती है।`},
 
-कभी चुप रहना भी जरूरी है,
-हर बात कहना नहीं मजबूरी है।
-जो बिना कहे बात समझ जाए,
-वही अपना कहलाए।`
-  },
+{title:"खामोशी",language:"Hindi",content:`हर बात जुबां से कही नहीं जाती,
+हर पीड़ा दुनिया को दिखी नहीं जाती।
+कभी खामोशी भी समझ लेना,
+हर कहानी आवाज़ नहीं पाती।`},
 
-  {
-    title: "वक्त का खेल",
-    language: "Hindi",
-    content: `वक्त का खेल निराला है,
-कभी खुशी तो कभी गम का प्याला है।
-जो आज जमीन पर चलता है,
-कल वही आसमान छू सकता है।
+{title:"बदलता समय",language:"Hindi",content:`कल जो अपना लगता था,
+आज वह सपना लगता है।
+समय की यही कहानी है,
+हर पल कुछ नया सिखाता है।`},
 
-किसी को छोटा मत समझना,
-किसी के सपनों को मत कुचलना।
-वक्त बदलने में देर नहीं लगती,
-जिंदगी हमेशा एक जैसी नहीं रहती।`
-  },
+{title:"छोटा सा गाँव",language:"Hindi",content:`मिट्टी की खुशबू, खुला आसमान,
+गाँव में मिलता अपना जहान।
+शहर की भीड़ में रहकर भी,
+दिल ढूँढे वही पुराना मकान।`},
 
-  {
-    title: "मेरा सपना",
-    language: "Hindi",
-    content: `आँखों में कुछ सपने हैं,
-दिल में कई अपने हैं।
-रास्ते भले ही मुश्किल हों,
-इरादे आज भी मजबूत हैं।
+{title:"सच्चे रिश्ते",language:"Hindi",content:`रिश्ते शब्दों से नहीं बनते,
+वे छोटे कामों से सजते हैं।
+मुश्किल घड़ी में जो साथ रहें,
+वही अपने कहलाते हैं।`},
 
-मंजिल अभी दूर सही,
-उम्मीद मगर कमजोर नहीं।
-एक दिन मेहनत रंग लाएगी,
-मेरी कहानी भी मुस्कुराएगी।`
-  },
+{title:"एक नई सुबह",language:"Hindi",content:`बीती बातों को जाने दो,
+मन में नई किरण आने दो।
+जो कल नहीं हो पाया,
+आज उसे फिर से आजमाने दो।`},
 
-  {
-    title: "अधूरी कहानी",
-    language: "Hindi",
-    content: `कुछ बातें अधूरी रह गईं,
-कुछ यादें दिल में बस गईं।
-कुछ लोग रास्ते में मिलकर,
-जिंदगी की कहानी बन गईं।
+{title:"यादों की किताब",language:"Hindi",content:`कुछ पन्ने हँसी से भरे हुए,
+कुछ आँसू से धुले हुए।
+जब भी पुरानी किताब खोलूँ,
+मिलते हैं अपने लोग लिखे हुए।`},
 
-न शिकायत है, न कोई सवाल,
-बस यादों का एक छोटा ख्याल।
-हर कहानी पूरी हो जरूरी नहीं,
-कुछ अधूरापन भी खूबसूरत सही।`
-  },
+{title:"मैं और मेरे सपने",language:"Hindi",content:`सपने मेरे छोटे नहीं,
+रास्ते भी आसान नहीं।
+फिर भी दिल कहता है मुझसे,
+कोशिश करना बेकार नहीं।`},
 
-  // ASSAMESE POEMS
+/* ASSAMESE — 10 */
 
-  {
-    title: "জীৱনৰ বাট",
-    language: "Assamese",
-    content: `জীৱনৰ বাট সদায় সহজ নহয়,
-কেতিয়াবা হাঁহি, কেতিয়াবা চকুলো বয়।
-কেতিয়াবা সপোনে নতুন আশা দিয়ে,
-কেতিয়াবা সময়ে বহু কথা শিকাই দিয়ে।
+{title:"মোৰ সপোন",language:"Assamese",content:`সপোনবোৰ মনতে ৰাখোঁ,
+নতুন আশাৰে বাট চাওঁ।
+বাট কঠিন হ'লেও ভয় নাই,
+এদিন নিজৰ ঠিকনা বিচাৰি পাওঁ।`},
 
-তথাপিও আগবাঢ়ি যাব লাগিব,
-নিজৰ ওপৰত বিশ্বাস ৰাখিব লাগিব।
-এদিন হয়তো সকলো সপোন পূৰ হ'ব,
-মনৰ আকাশত নতুন পোহৰ নামিব।`
-  },
+{title:"মোৰ গাঁও",language:"Assamese",content:`সেউজীয়া পথাৰ, মুকলি আকাশ,
+গাঁৱৰ বতাহত আপোনাৰ সুবাস।
+দূৰলৈ গ'লেও মনত থাকে,
+মোৰ গাঁওখন সদায় বুকুৰ কাষত থাকে।`},
 
-  {
-    title: "মোৰ সপোন",
-    language: "Assamese",
-    content: `মোৰ সপোনবোৰ সৰু নহয়,
-মনৰ আশা কেতিয়াও হেৰাই নাযায়।
-বাটটো কঠিন হ'লেও ভয় নকৰোঁ,
-নিজৰ লক্ষ্যৰ পৰা আঁতৰি নপৰোঁ।
+{title:"সময়ৰ কথা",language:"Assamese",content:`সময় কেতিয়াও ৰৈ নাথাকে,
+নতুন পাঠ প্ৰতিদিনে শিকায়।
+হাঁহি আৰু দুখৰ মাজেৰে,
+জীৱনে আমাক আগুৱাই নিয়ে।`},
 
-সময়ে মোক বহু কথা শিকাব,
-অভিজ্ঞতাই নতুন বাট দেখুৱাব।
-এদিন মোৰো সময় আহিব,
-পৰিশ্ৰমে সপোনবোৰ সজাব।`
-  },
+{title:"মাৰ মৰম",language:"Assamese",content:`মাৰ মাতত আছে শান্তি,
+মাৰ হাঁহিত আছে শক্তি।
+পৃথিৱীৰ য'তেই নাথাকোঁ,
+মাৰ মৰমেই মোৰ সঁচা সম্পত্তি।`},
 
-  {
-    title: "নীৰৱ মন",
-    language: "Assamese",
-    content: `নীৰৱ মনৰো বহু কথা থাকে,
-কিছুমান অনুভৱ বুকুতেই থাকে।
-সকলো কথা মুখেৰে ক'ব নোৱাৰি,
-সকলো দুখ আনক দেখুৱাব নোৱাৰি।
+{title:"এটি নতুন পুৱা",language:"Assamese",content:`ৰাতিৰ শেষত পোহৰ আহে,
+নতুন আশাই মন জগায়।
+যোৱা দিনৰ ভুল পাহৰি,
+নতুনকৈ জীৱন আৰম্ভ কৰোঁ আহা।`},
 
-কেতিয়াবা নীৰৱতাই উত্তৰ দিয়ে,
-কেতিয়াবা সময়ে সকলো বুজাই দিয়ে।
-যিয়ে নোকোৱাকৈ মনৰ কথা বুজে,
-সেইজনেই আপোন হৈ ৰৈ যায়।`
-  },
+{title:"নিৰৱতা",language:"Assamese",content:`কিছুমান কথা ক'ব নোৱাৰি,
+মনৰ মাজতে থাকি যায়।
+নিৰৱতাৰ ভাষা বুজিব পাৰিলে,
+বহু অনুভৱ প্ৰকাশ পায়।`},
 
-  {
-    title: "সময়ৰ সোঁত",
-    language: "Assamese",
-    content: `সময় নদীৰ দৰে বৈ যায়,
-পিছলৈ কেতিয়াও ঘূৰি নাহে।
-কালিৰ দিনটো স্মৃতি হৈ ৰয়,
-আজি আকৌ নতুন আশা কঢ়িয়াই আনে।
+{title:"জীৱনৰ বাট",language:"Assamese",content:`জীৱনৰ বাট সহজ নহয়,
+কেতিয়াবা ৰ'দ, কেতিয়াবা ছাঁ।
+তথাপিও আগবাঢ়ি যাব লাগে,
+আশাই দিয়ে নতুন দিশৰ দেখা।`},
 
-সুখত কাকো পাহৰি নাযাবা,
-দুখত নিজক হেৰুৱাই নেপেলাবা।
-সময় সলনি হ'বই এদিন,
-আশাৰে জীয়াই থাকক প্ৰতিটো দিন।`
-  },
+{title:"সৰু সৰু সুখ",language:"Assamese",content:`এটি হাঁহি, এটোপাল বৰষুণ,
+চাহৰ কাপত সন্ধিয়াৰ আমেজ।
+সুখ সদায় ডাঙৰ নহয়,
+সৰু মুহূৰ্ততো থাকে জীৱনৰ মিঠা সোৱাদ।`},
 
-  {
-    title: "এজন বাটৰুৱা",
-    language: "Assamese",
-    content: `মই এজন বাটৰুৱা এই পৃথিৱীৰ,
-সন্ধানত আছোঁ নিজৰ ঠিকনাৰ।
-বাটত বহু মানুহ লগ পালোঁ,
-কিছুমানক আকৌ হেৰুৱালোঁ।
+{title:"মোৰ যাত্ৰা",language:"Assamese",content:`মই বাট বুলিছোঁ নিজৰ মনেৰে,
+সপোন লৈ আগুৱাই যাওঁ।
+গন্তব্য এতিয়াও দূৰত আছে,
+তথাপি আশাৰ বন্তি জ্বলাই ৰাখোঁ।`},
 
-কিছুমান স্মৃতি মনত ৰৈ গ'ল,
-কিছুমান সপোন আধৰুৱা হ'ল।
-তথাপিও যাত্ৰা শেষ হোৱা নাই,
-মোৰ গন্তব্য এতিয়াও দূৰতেই ৰয়।`
-  }
+{title:"স্মৃতি",language:"Assamese",content:`পুৰণি দিনৰ মিঠা স্মৃতি,
+মনলৈ আহে নীৰৱে।
+সময় পাৰ হৈ গ'লেও,
+কিছুমান মুহূৰ্ত থাকে হৃদয়ৰ মাজেৰে।`}
 
 ];
 
-
 let selectedLanguage = "All";
 
-function filterPoems(language) {
+function filterPoems(language,button){
   selectedLanguage = language;
+  document.querySelectorAll(".filters button")
+    .forEach(btn=>btn.classList.remove("active"));
+  button.classList.add("active");
   showPoems();
 }
 
-function showPoems() {
-  const list = document.getElementById("poemList");
-  const search = document.getElementById("search").value.toLowerCase();
+function showPoems(){
+  const search = document.getElementById("search")
+    .value.toLowerCase();
 
+  const list = document.getElementById("poemList");
   list.innerHTML = "";
 
-  const filtered = poems.filter(poem =>
-    (selectedLanguage === "All" || poem.language === selectedLanguage) &&
-    (poem.title.toLowerCase().includes(search) ||
-     poem.content.toLowerCase().includes(search))
-  );
+  const filtered = poems.filter(poem=>{
+    const matchesLanguage =
+      selectedLanguage === "All" ||
+      poem.language === selectedLanguage;
 
-  if (filtered.length === 0) {
-    list.innerHTML = "<p style='text-align:center'>No poetry found.</p>";
+    const matchesSearch =
+      poem.title.toLowerCase().includes(search) ||
+      poem.content.toLowerCase().includes(search);
+
+    return matchesLanguage && matchesSearch;
+  });
+
+  if(filtered.length === 0){
+    list.innerHTML = "<p>No poems found. Try another search.</p>";
     return;
   }
 
-  filtered.forEach(poem => {
+  filtered.forEach(poem=>{
     const card = document.createElement("div");
-    card.className = "poem";
+    card.className = "poem-card";
+
+    const language = document.createElement("div");
+    language.className = "language";
+    language.textContent = poem.language;
 
     const title = document.createElement("h3");
     title.textContent = poem.title;
 
-    const language = document.createElement("small");
-    language.textContent = poem.language;
-
     const content = document.createElement("p");
-    content.className = "poem-content";
     content.textContent = poem.content;
 
-    const read = document.createElement("span");
-    read.className = "read";
-    read.textContent = "Read poem ↓";
+    const button = document.createElement("button");
+    button.className = "read-btn";
+    button.textContent = "Read poem ↓";
 
-    read.onclick = function() {
+    button.onclick = ()=>{
       card.classList.toggle("open");
-      read.textContent = card.classList.contains("open")
-        ? "Close poem ↑"
-        : "Read poem ↓";
+      button.textContent = card.classList.contains("open")
+        ? "Close poem ↑" : "Read poem ↓";
     };
 
-    card.appendChild(title);
-    card.appendChild(language);
-    card.appendChild(content);
-    card.appendChild(document.createElement("br"));
-    card.appendChild(read);
-
+    card.append(language,title,content,button);
     list.appendChild(card);
   });
 }
@@ -572,6 +541,5 @@ function showPoems() {
 showPoems();
 
 </script>
-
 </body>
 </html>
